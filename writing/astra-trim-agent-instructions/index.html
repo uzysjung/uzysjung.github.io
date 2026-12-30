@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPT-6 Astra가 자꾸 묻는다면, 지침을 점검해 보세요 — 정재훈</title>
+  <meta name="description" content="GPT-6 Astra에 맞게 지침을 점검하는 기준입니다. 결과와 경계는 남기고, 불필요한 금지와 절차는 덜어냅니다.">
+  <link rel="canonical" href="https://dyld.kr/blog/astra-trim-agent-instructions">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GPT-6 Astra가 자꾸 묻는다면, 지침을 점검해 보세요">
+  <meta property="og:description" content="GPT-6 Astra에 맞게 지침을 점검하는 기준입니다. 결과와 경계는 남기고, 불필요한 금지와 절차는 덜어냅니다.">
+  <meta property="og:image" content="https://uzysjung.github.io/writing/assets/astra-instructions-og.jpg">
+  <meta property="og:url" content="https://uzysjung.github.io/writing/astra-trim-agent-instructions/">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="writing-article">
+  <header class="top"><a class="me" href="/">정재훈</a><nav aria-label="주요 메뉴"><a href="/writing/">블로그</a><a href="https://github.com/uzysjung">GitHub</a><a href="https://www.linkedin.com/in/jaehoon-jung-25a4a422">LinkedIn</a></nav></header>
+  <main>
+    <article class="article">
+      <header class="article-header">
+        <p class="article-category">AI 코딩 실무</p>
+        <h1 class="article-title">GPT-6 Astra가 자꾸 묻는다면, 지침을 점검해 보세요</h1>
+        <p class="article-lead">GPT-6 Astra에 맞게 지침을 점검하는 기준입니다. 결과와 경계는 남기고, 불필요한 금지와 절차는 덜어냅니다.</p>
+        <p class="article-meta"><span class="article-author">정재훈</span> <time class="article-date" datetime="2026-09-08">2026.09.08</time></p>
+      </header>
+      <div class="article-body">
+<p>버튼 문구 하나를 고쳐 달랬는데 계획서를 쓰고, 승인부터 구하고, 전체 테스트까지 돌립니다. GPT-6 Astra로 바꾼 뒤 이런 일이 잦아졌다면 늘 쓰던 지침을 한번 살펴볼 만합니다.</p>
+<p>이 글은 2026년 9월, GPT-6 Astra를 기준으로 썼습니다. 뒤에 나온 GPT-6.3 Astra는 일부 평가에서 시킨 범위를 넘어 행동하는 일이 오히려 늘었습니다. 6.3을 쓴다면 <a href="/writing/ai-coding-product-judgment/">AI는 코딩을 잘하는데, 왜 쓰고 싶은 서비스는 잘 안 나올까?</a>의 &#39;책임&#39; 부분도 함께 보세요. 결과와 경계는 남기고 절차는 덜어 낸다는 이 글의 기준은 그대로입니다.</p>
+<p>Codex에서 쓰는 GPT-6 Astra는 이전 모델보다 지시를 잘 따릅니다. <a href="https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra">OpenAI의 Astra 가이드</a>는 모호하거나 충돌하는 지침 때문에 작업이 멈출 수 있다고 설명합니다. 작은 수정에도 검증 범위를 넓히려는 성향은 별도로 짚습니다. 예전 모델을 보완하려고 쓴 문장이 지금은 필요 없을 수도 있습니다.</p>
+<h2 id="모델이-바뀌어도-남는-지침">모델이 바뀌어도 남는 지침</h2>
+<p>Codex의 <code>AGENTS.md</code>와 Claude Code의 <code>CLAUDE.md</code>는 작업 지침을 담는 파일입니다. 이 파일에는 <strong>무엇을 끝내야 하는지, 무엇을 지켜야 하는지</strong> 적어두는 편이 오래갑니다. 해결 방법은 모델과 도구가 발전하면서 달라질 수 있기 때문입니다.</p>
+<p>예를 들어 “확실하지 않으면 수정하지 마”, “모든 변경 전에 승인받아”를 모든 작업에 적용하면, AI가 저장소에서 답을 찾거나 되돌릴 수 있는 수정을 할 때도 멈춥니다. ‘안 돼’, ‘하지 마’가 쌓일수록 AI가 판단할 자리는 줄어듭니다.</p>
+<p>고객 데이터 보호나 실제 배포 승인처럼 넘지 말아야 할 경계는 남겨야 합니다. 꼭 막아야 할 일은 도구 권한이나 배포 승인 설정으로도 제한합니다. 결과와 경계는 분명히 하고, 그 안에서 파일을 찾고 구현 순서를 정하는 일은 AI에게 맡깁니다. <a href="/writing/how-to-write-prompts-for-ai-work/">AI가 발전해도 통하는 프롬프트 작성법</a>에서도 목표·범위·확인 기준을 분명히 하고, 예전 모델의 약점을 메우던 지시는 새 모델에서 다시 살펴보자고 했습니다.</p>
+<h2 id="방법을-너무-자세히-정하면-생기는-일">방법을 너무 자세히 정하면 생기는 일</h2>
+<p>팀이 정한 필수 검증과 별개로 “항상 전체 테스트를 실행한다”는 일반 지침을 넣었다면, 버튼 오타를 고칠 때와 로그인 권한을 바꿀 때 같은 절차를 밟습니다. 필요한 확인은 두 작업이 다릅니다. 지침에는 <strong>변경의 영향에 맞게 검증하고, 필요한 확인이 끝나면 마무리한다</strong>는 원칙을 두고 팀의 필수 테스트는 그대로 지킵니다.</p>
+<p>지침을 무조건 짧게 만들자는 이야기는 아닙니다. 공식 테스트 명령이나 완료 기준이 빠져 AI가 헤맨다면 그 정보는 채워야 합니다. 한 줄을 지울지 남길지는 그럴듯해 보이는 문장인지보다 <strong>그 문장이 없을 때 실제 결과와 품질이 달라지는지</strong>로 판단합니다.</p>
+<h2 id="내-지침에서는-무엇을-볼까요">내 지침에서는 무엇을 볼까요?</h2>
+<p>Codex나 Claude Code에 이렇게 물어볼 수 있습니다.</p>
+<blockquote>
+<p>최근 [버튼 문구 수정]에서 [승인 질문과 전체 테스트]가 나온 이유를 확인 가능한 작업 기록과 관련 지침에서만 찾아줘. 당시 어떤 지침이 적용됐고 무엇이 원인인지, 확인된 사실과 추정을 구분해줘. 팀의 필수 검증과 보안·데이터 보호·배포 승인 기준은 유지하고, 아직 파일은 고치지 마.</p>
+</blockquote>
+<p>제안이 나오면 한 번에 전부 바꾸지 말고, 근거가 분명한 문장 하나만 고릅니다. 새 대화에서 바뀐 지침이 적용됐는지 확인한 뒤 비슷한 작업을 맡겨보세요. <strong>요청한 결과와 필요한 검증이 끝났는지</strong> 먼저 보고, 그다음 질문과 재검사가 줄었는지 봅니다. 결과가 나빠졌다면 지침을 되돌리면 됩니다. 지침을 고칠 이유가 없다는 결론도 괜찮습니다.</p>
+<h2 id="참고한-자료">참고한 자료</h2>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra">OpenAI, GPT-6 Astra Model guidance</a></li>
+<li><a href="https://github.com/uzysjung/uzys-agent-harness/blob/main/README.ko.md">지침 설계 원칙</a></li>
+<li><a href="https://github.com/uzysjung/uzys-agent-harness/blob/main/templates/skills/audit-harness-fit/SKILL.md">지침 점검 기준</a></li>
+</ul>
+      </div>
+      <footer class="article-footer">
+        <p class="article-source">원문: <a href="https://dyld.kr/blog/astra-trim-agent-instructions">https://dyld.kr/blog/astra-trim-agent-instructions</a></p>
+        <p><a href="/writing/">← 블로그</a></p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

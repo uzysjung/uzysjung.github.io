@@ -1,80 +1,94 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>uzysjung — developer tooling</title>
-  <meta name="description" content="Open-source developer tooling by uzysjung. Flagship: uzys-agent-harness, an installer/curator for vetted AI-coding skills across Claude Code, Codex, OpenCode, and Antigravity." />
-  <link rel="canonical" href="https://uzysjung.github.io/" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="uzysjung — developer tooling" />
-  <meta property="og:description" content="Flagship: uzys-agent-harness — an installer/curator for vetted AI-coding skills, plugins, rules, and hooks across four CLIs." />
-  <meta property="og:url" content="https://uzysjung.github.io/" />
-
-  <!-- Agent-readable index -->
-  <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>정재훈 Jaehoon Jung</title>
+  <meta name="description" content="정재훈(Jaehoon Jung). 구성원이 스스로 판단해 일하면서도 한 방향으로 잘 돌아가는 회사(Aligned Autonomy)가 되도록 돕는 도구를 만들고 있습니다.">
+  <link rel="canonical" href="https://uzysjung.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="정재훈 Jaehoon Jung">
+  <meta property="og:description" content="구성원이 스스로 판단해 일하면서도 한 방향으로 잘 돌아가는 회사(Aligned Autonomy)가 되도록 돕는 도구를 만들고 있습니다.">
+  <meta property="og:url" content="https://uzysjung.github.io/">
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt">
+  <link rel="stylesheet" href="/assets/site.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "uzysjung",
+    "name": "정재훈",
+    "alternateName": ["Jaehoon Jung", "uzysjung"],
     "url": "https://uzysjung.github.io/",
     "sameAs": [
       "https://github.com/uzysjung",
+      "https://www.linkedin.com/in/jaehoon-jung-25a4a422",
       "https://www.npmjs.com/~uzysjung"
     ],
-    "knowsAbout": ["AI coding agents", "developer tooling", "CLI installers"],
-    "mainEntityOfPage": {
-      "@type": "SoftwareApplication",
-      "name": "uzys-agent-harness",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "macOS, Linux, Windows",
-      "url": "https://github.com/uzysjung/uzys-agent-harness",
-      "downloadUrl": "https://www.npmjs.com/package/@uzysjung/agent-harness",
-      "description": "Installer and curator that sets up vetted AI-coding skills, plugins, rules, and hooks across Claude Code (first-class), Codex, OpenCode, and Antigravity.",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    }
+    "knowsAbout": ["조직 운영", "업무 체계", "AI Agent"],
+    "description": "구성원이 스스로 판단해 일하면서도 한 방향으로 잘 돌아가는 회사(Aligned Autonomy)가 되도록 돕는 도구를 만들고 있습니다."
   }
   </script>
-
-  <style>
-    :root { color-scheme: light dark; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-           max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem; line-height: 1.6; }
-    h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
-    .sub { opacity: 0.7; margin-top: 0; }
-    .card { border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-            border-radius: 12px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
-    code { background: color-mix(in srgb, currentColor 10%, transparent);
-           padding: 0.15em 0.4em; border-radius: 6px; font-size: 0.9em; }
-    a { color: inherit; }
-    ul { padding-left: 1.1rem; }
-    footer { opacity: 0.6; font-size: 0.85rem; margin-top: 2.5rem; }
-  </style>
 </head>
-<body>
-  <h1>uzysjung</h1>
-  <p class="sub">Open-source developer tooling.</p>
+<body class="writing-list home">
+  <header class="top"><a class="me" href="/">정재훈</a><nav aria-label="주요 메뉴"><a href="/writing/">블로그</a><a href="https://github.com/uzysjung">GitHub</a><a href="https://www.linkedin.com/in/jaehoon-jung-25a4a422">LinkedIn</a></nav></header>
+  <main>
+    <h1 class="list-title">안녕하세요, 정재훈입니다.</h1>
+    <p class="list-lead">구성원이 스스로 판단해 일하면서도 한 방향으로 잘 돌아가는 회사(Aligned Autonomy)가 되도록 돕는 도구를 만들고 있습니다.</p>
+    <p class="list-lead second mid">AI 시대에는 이런 회사가 되는 일이 무엇보다 중요하다고 생각합니다. 일을 맡기지 못하는 까닭은 대개 사람의 의지나 능력이 아니라, 맡길 수 있게 설계해 두지 않은 데 있습니다. 목표와 맥락, 책임과 권한, 완료 기준이 분명해야 사람은 지시를 기다리지 않고 일합니다.</p>
+    <p class="list-lead second">AI에게 맡길 때도 필요한 것은 같습니다. 다만 AI는 더 빠르게, 더 오래 혼자 일하기 때문에 틀린 방향에서 출발하면 틀린 채로 더 멀리 갑니다. AX를 추진하는 회사일수록 일하는 구조의 설계가 더 중요해지는 이유입니다.</p>
 
-  <div class="card">
-    <h2 style="margin-top:0;">uzys-agent-harness</h2>
-    <p>An installer and curator that sets up vetted AI-coding skills, plugins, rules, and hooks
-    across four CLIs — <strong>Claude Code (first-class)</strong>, plus Codex, OpenCode, and
-    Antigravity — so you and your AI share one harness vocabulary and ship in fewer round-trips.</p>
-    <p><code>npx @uzysjung/agent-harness</code></p>
-    <ul>
-      <li><a href="https://github.com/uzysjung/uzys-agent-harness">GitHub repository</a></li>
-      <li><a href="https://www.npmjs.com/package/@uzysjung/agent-harness">npm package</a></li>
-      <li><a href="https://uzysjung.github.io/uzys-agent-harness/">Project landing page</a></li>
-      <li><a href="https://uzysjung.github.io/uzys-agent-harness/llms.txt">Project llms.txt</a></li>
+    <h2 class="home-h">원칙과 도구</h2>
+    <p class="home-core">일하는 구조를 설계하는 방법을 원칙으로 정리하고, 원칙마다 도구를 하나씩 더해 가고 있습니다.</p>
+    <ul class="article-list tools">
+      <li class="article-item">
+        <h3 class="article-item-title">일을 시작하기 전에 목표와 맥락, 책임과 완료 기준을 함께 정한다</h3>
+        <p class="article-item-description"><a href="https://goaltrack.work">GoalTrack</a>은 전략 목표부터 개별 이슈까지 한 줄로 잇는 업무 도구입니다. 사람이 맡은 일이든 AI Agent가 맡은 일이든, 그 일이 목표에 가까워지고 있는지 지표로 확인합니다.</p>
+      </li>
+      <li class="article-item">
+        <h3 class="article-item-title">가치가 고객에게 닿는 흐름을 따라 단계마다 넘어갈 조건을 미리 정한다</h3>
+        <p class="article-item-description"><a href="https://z2s.app">ZerotoSales</a>는 B2B 영업 관리 서비스입니다. 회사가 영업 단계와 다음 단계로 넘어갈 조건을 먼저 정해 두고, 첫 문의부터 수주까지 같은 기준으로 관리합니다. 단계와 조건이 분명하지 않으면 실적 예측이 들쑥날쑥해지기 때문입니다.</p>
+      </li>
+      <li class="article-item">
+        <h3 class="article-item-title">누구나 데이터를 올바른 기준으로 보고 결정한다</h3>
+        <p class="article-item-description"><a href="https://veriloop.app">Veriloop</a>은 Jira를 쓰는 팀을 위한 앱입니다. 손볼 이슈를 이유와 함께 보여 주고, 고친 뒤 실제로 줄었는지 매주 같은 기준으로 잽니다.</p>
+      </li>
+      <li class="article-item">
+        <h3 class="article-item-title">결과를 확인한 만큼 자율을 넓힌다</h3>
+        <p class="article-item-description"><a href="https://github.com/uzysjung/uzys-agent-harness">uzys-agent-harness</a>는 AI 코딩 Agent에 작업 원칙과 검증 절차를 설치하고 관리하는 오픈소스입니다. 사람에게 일을 맡길 때처럼, AI에게도 지킬 기준과 결과를 확인하는 방법을 먼저 정해 줍니다.</p>
+      </li>
     </ul>
-  </div>
 
-  <footer>
-    Agent-readable index: <a href="/llms.txt">/llms.txt</a>
-  </footer>
+    <h2 class="home-h">블로그</h2>
+    <ul class="article-list">
+      <li class="article-item">
+        <h3 class="article-item-title"><a href="/writing/organization-os-and-ai-harness/">조직 OS와 AI Harness는 같은 문제를 풉니다</a></h3>
+        <p class="article-item-description">목표와 역할, 완료 기준, 기록은 사람 조직뿐 아니라 AI 솔루션에도 똑같이 필요합니다. 그 이유를 밝힙니다.</p>
+        <p class="article-item-meta"><time class="article-date" datetime="2026-07-24">2026.07.24</time> <span class="article-category">AI 도입과 실행</span></p>
+      </li>
+      <li class="article-item">
+        <h3 class="article-item-title"><a href="/writing/machine-readable-company-operating-model/">AI 시대의 회사는 먼저 읽힐 수 있어야 한다</a></h3>
+        <p class="article-item-description">업무와 기준, 데이터가 어떻게 이어지는지 사람과 AI가 함께 읽는 회사. 그 위에서 운영을 개선하고 새 방식을 검증하는 운영 모델입니다.</p>
+        <p class="article-item-meta"><time class="article-date" datetime="2026-09-28">2026.09.28</time> <span class="article-category">AI 도입과 실행</span></p>
+      </li>
+      <li class="article-item">
+        <h3 class="article-item-title"><a href="/writing/what-companies-must-build-for-ai/">AI가 AI를 만드는 시대, 회사가 직접 만들어야 하는 것</a></h3>
+        <p class="article-item-description">모델은 계속 바뀌어도 회사가 직접 정할 것이 있습니다. AI가 읽을 뜻과 기준의 지도, 온톨로지와 SSOT를 표 한 장으로 시작합니다.</p>
+        <p class="article-item-meta"><time class="article-date" datetime="2026-12-23">2026.12.23</time> <span class="article-category">업무 기준과 사내 지식</span></p>
+      </li>
+      <li class="article-item">
+        <h3 class="article-item-title"><a href="/writing/data-driven-decisions-shared-meaning/">같은 데이터보다 같은 의미가 먼저입니다</a></h3>
+        <p class="article-item-description">부서마다 용어와 지표가 다르면 AI 에이전트의 판단도 흔들립니다. 업무 기준(SSOT)을 작게 시작하는 길을 찾습니다.</p>
+        <p class="article-item-meta"><time class="article-date" datetime="2026-07-23">2026.07.23</time> <span class="article-category">업무 기준과 사내 지식</span></p>
+      </li>
+    </ul>
+    <a class="more" href="/writing/">글 18편 모두 보기</a>
+    <footer class="foot">
+      <span>정재훈 Jaehoon Jung</span>
+      <nav aria-label="바깥 링크">
+        <a href="https://github.com/uzysjung">GitHub</a>
+        <a href="https://www.linkedin.com/in/jaehoon-jung-25a4a422">LinkedIn</a>
+      </nav>
+    </footer>
+  </main>
 </body>
 </html>

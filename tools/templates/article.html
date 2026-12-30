@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} — 정재훈</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{canonical}}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta property="og:url" content="{{url}}">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="writing-article">
+  <header class="top"><a class="me" href="/">정재훈</a><nav aria-label="주요 메뉴"><a href="/writing/">블로그</a><a href="https://github.com/uzysjung">GitHub</a><a href="https://www.linkedin.com/in/jaehoon-jung-25a4a422">LinkedIn</a></nav></header>
+  <main>
+    <article class="article">
+      <header class="article-header">
+        <p class="article-category">{{category}}</p>
+        <h1 class="article-title">{{title}}</h1>
+        <p class="article-lead">{{description}}</p>
+        <p class="article-meta"><span class="article-author">{{author}}</span> <time class="article-date" datetime="{{date}}">{{dateText}}</time></p>
+      </header>
+      <div class="article-body">
+{{content}}
+      </div>
+      <footer class="article-footer">
+        <p class="article-source">원문: <a href="{{canonical}}">{{canonical}}</a></p>
+        <p><a href="/writing/">← 블로그</a></p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

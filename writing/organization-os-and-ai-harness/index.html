@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>조직 OS와 AI Harness는 같은 문제를 풉니다 — 정재훈</title>
+  <meta name="description" content="목표와 역할, 완료 기준, 기록은 사람 조직뿐 아니라 AI 솔루션에도 똑같이 필요합니다. 그 이유를 밝힙니다.">
+  <link rel="canonical" href="https://dyld.kr/blog/organization-os-and-ai-harness">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="조직 OS와 AI Harness는 같은 문제를 풉니다">
+  <meta property="og:description" content="목표와 역할, 완료 기준, 기록은 사람 조직뿐 아니라 AI 솔루션에도 똑같이 필요합니다. 그 이유를 밝힙니다.">
+  <meta property="og:image" content="https://uzysjung.github.io/writing/assets/organization-os-ai-harness-og.jpg">
+  <meta property="og:url" content="https://uzysjung.github.io/writing/organization-os-and-ai-harness/">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="writing-article">
+  <header class="top"><a class="me" href="/">정재훈</a><nav aria-label="주요 메뉴"><a href="/writing/">블로그</a><a href="https://github.com/uzysjung">GitHub</a><a href="https://www.linkedin.com/in/jaehoon-jung-25a4a422">LinkedIn</a></nav></header>
+  <main>
+    <article class="article">
+      <header class="article-header">
+        <p class="article-category">AI 도입과 실행</p>
+        <h1 class="article-title">조직 OS와 AI Harness는 같은 문제를 풉니다</h1>
+        <p class="article-lead">목표와 역할, 완료 기준, 기록은 사람 조직뿐 아니라 AI 솔루션에도 똑같이 필요합니다. 그 이유를 밝힙니다.</p>
+        <p class="article-meta"><span class="article-author">정재훈</span> <time class="article-date" datetime="2026-07-24">2026.07.24</time></p>
+      </header>
+      <div class="article-body">
+<p>조직은 사람에게 일을 맡기기 위해 목표, 역할, 완료 기준, 승인 절차와 기록을 만듭니다. AI 에이전트에게 일을 맡길 때도 같은 질문이 필요합니다. 무엇을 해야 하는지, 어떤 기준을 따라야 하는지, 어디까지 결정할 수 있는지, 결과를 누가 확인할지 정해야 합니다.</p>
+<p>저는 이 공통점을 ‘조직 OS와 AI Harness가 같은 위임 문제를 푼다’고 설명합니다. 이는 업계의 정해진 정의가 아니라, AI·AX 컨설팅 현장에서 조직과 기술을 함께 설계하기 위한 저의 구조적 해석입니다.</p>
+<h2 id="조직-os는-사람들이-함께-일하는-기준입니다">조직 OS는 사람들이 함께 일하는 기준입니다</h2>
+<p>여기서 조직 OS는 소프트웨어 제품이 아닙니다. 구성원이 같은 방향으로 일하도록 만드는 운영 기준을 뜻합니다.</p>
+<ul>
+<li>이번 업무의 목표와 우선순위</li>
+<li>담당자와 의사결정자의 역할</li>
+<li>모두가 따르는 용어와 데이터 기준</li>
+<li>완료되었다고 판단하는 조건</li>
+<li>검토와 승인 절차</li>
+<li>결정한 이유와 다음 담당자에게 넘길 상태</li>
+</ul>
+<p>이 기준이 없으면 사람 사이에서도 해석이 달라집니다. AI를 추가하면 혼란이 더 빠르게 반복될 뿐입니다. <a href="/writing/why-ai-tools-do-not-change-work/">AI 도구를 도입해도 업무가 바뀌지 않는 이유</a>도 모델보다 업무 정의를 먼저 보자고 제안하는 이유입니다.</p>
+<h2 id="ai-harness는-에이전트가-일하는-기준입니다">AI Harness는 에이전트가 일하는 기준입니다</h2>
+<p>AI Harness는 모델 밖에서 맥락, 도구, 권한, 평가와 기록을 연결하는 운영 제어 구조입니다. 조직 OS의 문서를 그대로 복사하는 것이 아니라, 사람이 따르던 기준을 AI가 실행하고 시스템이 확인할 수 있는 형태로 바꿉니다.</p>
+<div class="article-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>조직의 운영 기준</th>
+<th>AI 에이전트의 운영 구조</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>업무 목표와 책임 범위</td>
+<td>과업 정의와 허용된 행동</td>
+</tr>
+<tr>
+<td>업무 요청서와 참고 자료</td>
+<td>실행 프롬프트와 맥락</td>
+</tr>
+<tr>
+<td>완료 기준과 검토</td>
+<td>Eval과 결과 검증</td>
+</tr>
+<tr>
+<td>업무 흐름과 승인선</td>
+<td>Workflow, Gate와 사람 승인</td>
+</tr>
+<tr>
+<td>인수인계와 결정 기록</td>
+<td>작업 상태와 실행 기록</td>
+</tr>
+<tr>
+<td>담당자의 도구 사용 권한</td>
+<td>에이전트 계정과 최소 권한</td>
+</tr>
+</tbody></table></div>
+<p>이 대응은 완벽한 일대일 공식이 아닙니다. 실무에서 빠진 요소를 찾는 점검표에 가깝습니다. 기술적인 구성은 <a href="/writing/what-is-ai-agent-harness/">AI Agent Harness 글</a>에서 더 자세히 설명합니다.</p>
+<h2 id="연결-고리는-명확한-위임-입니다">연결 고리는 ‘명확한 위임’입니다</h2>
+<p>예를 들어 매주 영업 보고서를 만드는 업무를 AI와 함께 개선한다고 해보겠습니다.</p>
+<p>먼저 조직은 보고 목적, 매출의 정의, 마감 시각, 검토자와 발송 승인자를 정합니다. 그다음 AI 솔루션은 승인된 데이터만 읽고, 정한 형식으로 초안을 만들고, 합계를 다시 계산하며, 불일치가 있으면 멈추도록 구현합니다. 마지막으로 담당자가 수정한 내용과 반복 오류를 기록해 기준과 시스템을 함께 개선합니다.</p>
+<p>조직의 기준만 있고 실행 구조가 없으면 문서는 지켜지지 않습니다. AI 에이전트만 있고 조직의 기준이 없으면 빠르게 움직이지만 어디로 가야 하는지 판단할 수 없습니다. 두 구조를 연결해야 AI 도입이 실제 업무 변화로 이어집니다.</p>
+<h2 id="ai-기업교육도-실제-업무와-연결해야-합니다">AI 기업교육도 실제 업무와 연결해야 합니다</h2>
+<p>AI 기업교육이 도구 기능과 프롬프트 사용법에서 끝나면 교육 직후에는 흥미롭지만 업무 방식은 남기 어렵습니다. 교육 참가자가 실제로 개선할 업무를 고르고, 목표와 완료 기준을 정하고, 작은 업무 흐름을 직접 만들어 봐야 합니다.</p>
+<p>교육의 결과도 “사용법을 배웠다”가 아니라 다음과 같이 확인할 수 있어야 합니다.</p>
+<ol>
+<li>우리 팀이 AI에 맡길 업무를 구분할 수 있습니다.</li>
+<li>필요한 자료와 권한, 검증 기준을 정의할 수 있습니다.</li>
+<li>위험한 행동에 사람의 승인 지점을 둘 수 있습니다.</li>
+<li>운영 기록을 보고 다음 개선 과제를 찾을 수 있습니다.</li>
+</ol>
+<h2 id="구축-뒤에-무엇이-남아야-할까요">구축 뒤에 무엇이 남아야 할까요?</h2>
+<p>AI·AX 컨설팅이나 AI 솔루션 구축이 끝난 뒤에는 모델 연결만 남아서는 안 됩니다. 고객 조직이 직접 운영하고 개선할 수 있는 자산이 남아야 합니다.</p>
+<ul>
+<li>목표와 업무 범위를 설명하는 문서</li>
+<li>용어, 데이터와 판단 기준</li>
+<li>Workflow와 에이전트의 역할</li>
+<li>평가 사례와 결과 판정 기준</li>
+<li>권한, 승인과 예외 처리 규칙</li>
+<li>실행 기록과 운영 지표</li>
+<li>수정 방법, Runbook과 담당자 역량</li>
+</ul>
+<p>이 자산은 다음 AI 프로젝트의 출발점이 됩니다. AI 도입의 성과는 한 번의 자동화보다, 조직이 스스로 더 나은 위임 구조를 설계하고 개선할 수 있게 되는 데 있습니다.</p>
+<h2 id="참고한-자료">참고한 자료</h2>
+<ul>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, Building effective agents</a></li>
+<li><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/">OpenAI, A practical guide to building AI agents</a></li>
+<li><a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/">NIST, AI Risk Management Framework Core</a></li>
+</ul>
+      </div>
+      <footer class="article-footer">
+        <p class="article-source">원문: <a href="https://dyld.kr/blog/organization-os-and-ai-harness">https://dyld.kr/blog/organization-os-and-ai-harness</a></p>
+        <p><a href="/writing/">← 블로그</a></p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

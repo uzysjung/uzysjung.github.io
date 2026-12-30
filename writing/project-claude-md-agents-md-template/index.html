@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>프로젝트 CLAUDE.md와 AGENTS.md에는 무엇을 써야 할까요? — 정재훈</title>
+  <meta name="description" content="저장소별 공식 명령과 활성 계약, 아키텍처와 데이터 경계를 프로젝트 지침에 담는 구성과 예시입니다.">
+  <link rel="canonical" href="https://dyld.kr/blog/project-claude-md-agents-md-template">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="프로젝트 CLAUDE.md와 AGENTS.md에는 무엇을 써야 할까요?">
+  <meta property="og:description" content="저장소별 공식 명령과 활성 계약, 아키텍처와 데이터 경계를 프로젝트 지침에 담는 구성과 예시입니다.">
+  <meta property="og:image" content="https://uzysjung.github.io/writing/assets/organization-os-ai-harness-og.jpg">
+  <meta property="og:url" content="https://uzysjung.github.io/writing/project-claude-md-agents-md-template/">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="writing-article">
+  <header class="top"><a class="me" href="/">정재훈</a><nav aria-label="주요 메뉴"><a href="/writing/">블로그</a><a href="https://github.com/uzysjung">GitHub</a><a href="https://www.linkedin.com/in/jaehoon-jung-25a4a422">LinkedIn</a></nav></header>
+  <main>
+    <article class="article">
+      <header class="article-header">
+        <p class="article-category">AI 코딩 실무</p>
+        <h1 class="article-title">프로젝트 CLAUDE.md와 AGENTS.md에는 무엇을 써야 할까요?</h1>
+        <p class="article-lead">저장소별 공식 명령과 활성 계약, 아키텍처와 데이터 경계를 프로젝트 지침에 담는 구성과 예시입니다.</p>
+        <p class="article-meta"><span class="article-author">정재훈</span> <time class="article-date" datetime="2026-08-11">2026.08.11</time></p>
+      </header>
+      <div class="article-body">
+<p>프로젝트 <code>CLAUDE.md</code>와 <code>AGENTS.md</code>는 현재 저장소에서만 유효한 팀의 규칙과 계약을 담습니다.</p>
+<ul>
+<li>Claude Code: <code>./CLAUDE.md</code> 또는 <code>./.claude/CLAUDE.md</code></li>
+<li>Codex: <code>./AGENTS.md</code></li>
+</ul>
+<p>전역 파일이 개인의 작업 방식을 정한다면, 프로젝트 파일은 에이전트가 이 저장소에서 잘못된 선택을 하지 않도록 필요한 사실을 제공합니다.</p>
+<h2 id="저장소에서만-유효한-사실을-기록합니다">저장소에서만 유효한 사실을 기록합니다</h2>
+<p>프로젝트 파일에는 다음 내용이 적합합니다.</p>
+<h3 id="공식-명령">공식 명령</h3>
+<ul>
+<li>의존성 설치 명령</li>
+<li>단위 테스트와 통합 테스트 명령</li>
+<li>Type Check와 Lint 명령</li>
+<li>빌드와 계약 검증 명령</li>
+</ul>
+<p>여러 명령 중 어느 것이 팀의 공식 기준인지 코드만 보고는 알기 어렵기 때문입니다.</p>
+<h3 id="활성-계약">활성 계약</h3>
+<ul>
+<li>외부에서 사용 중인 API와 SDK</li>
+<li>호환성을 유지해야 하는 Request와 Response</li>
+<li>데이터 Schema와 메시지 포맷</li>
+<li>영속 데이터와 Migration 정책</li>
+</ul>
+<p>현재 사용 중인 계약을 에이전트가 정리나 단순화의 대상으로 판단하지 않도록 해야 합니다.</p>
+<h3 id="아키텍처-경계">아키텍처 경계</h3>
+<ul>
+<li>주요 모듈의 책임</li>
+<li>허용되는 의존 방향</li>
+<li>직접 수정하면 안 되는 자동 생성 코드</li>
+<li>공통 모듈 변경 시 영향 범위</li>
+</ul>
+<h3 id="데이터-보안-경계">데이터·보안 경계</h3>
+<ul>
+<li>운영 DB 변경 제한</li>
+<li>개인정보와 Secret 처리 원칙</li>
+<li>배포와 Migration 승인 경계</li>
+<li>규제나 감사상 지켜야 하는 조건</li>
+</ul>
+<h3 id="비직관적인-제약">비직관적인 제약</h3>
+<ul>
+<li>코드만 읽어서는 쉽게 알 수 없는 도메인 규칙</li>
+<li>과거 장애 때문에 유지하는 처리 방식</li>
+<li>Timeout, Retry, Idempotency와 같은 중요한 실패 조건</li>
+</ul>
+<h2 id="결제-api-프로젝트-예시">결제 API 프로젝트 예시</h2>
+<p>다음은 결제 API 저장소의 프로젝트 파일을 짧게 작성한 예시입니다.</p>
+<pre class="article-code" tabindex="0"><code class="language-markdown"># Project Instructions
+
+## Active Contracts
+
+- `v1` 결제 API는 모바일 앱과 외부 가맹점이 사용 중인 활성 계약이다.
+- Request, Response와 Error Code의 하위 호환을 임의로 깨지 않는다.
+- 계약 변경이 필요하면 영향받는 Consumer와 Migration 방안을 먼저 제시한다.
+- `generated/` 아래 파일은 직접 수정하지 않는다.
+
+## Canonical Verification
+
+- 단위 테스트: `pnpm test --filter payments`
+- Type Check: `pnpm typecheck --filter payments`
+- Lint: `pnpm lint --filter payments`
+- API 계약 테스트: `pnpm test:contract --filter payments`
+
+공개 API나 공통 모듈을 변경하면 전체 계약 테스트를 실행한다.
+
+## High-Impact Boundaries
+
+- 운영 DB Migration을 실행하지 않는다.
+- 운영 환경에 배포하지 않는다.
+- Secret, 인증서와 운영 설정을 변경하지 않는다.
+- 필요한 경우 실행안과 명령을 준비하고 승인 요청까지만 진행한다.
+
+## Project-Specific Gotchas
+
+- 결제 승인 재시도는 `paymentKey`를 기준으로 Idempotent해야 한다.
+- 정산 데이터는 승인 원장을 직접 수정하지 않고 보정 거래로 처리한다.
+- 외부 응답 Timeout은 결제 실패를 의미하지 않으므로 승인 결과를 재조회한다.
+</code></pre>
+<p>이 파일에는 전역 원칙의 “최소 변경”, “관련 없는 리팩터링 금지”, “검증 후 보고”를 중복해서 적지 않았습니다.</p>
+<p>대신 결제 프로젝트에서만 유효한 계약, 명령과 실패 조건만 남겼습니다.</p>
+<h2 id="프로젝트-파일에-넣지-않을-내용">프로젝트 파일에 넣지 않을 내용</h2>
+<p>다음 내용은 프로젝트 파일을 불필요하게 길게 만듭니다.</p>
+<ul>
+<li>README 전체 복사</li>
+<li>전체 파일 트리와 모든 모듈 설명</li>
+<li>코드에서 바로 확인할 수 있는 API 목록</li>
+<li>변경 이력</li>
+<li>모든 프로젝트에 공통인 일반적인 작업 원칙</li>
+<li>특정 작업에서만 필요한 목표와 완료 기준</li>
+<li>특정 상황에서만 사용하는 긴 운영 절차</li>
+</ul>
+<p>프로젝트 파일은 저장소의 설명서가 아닙니다.</p>
+<blockquote>
+<p>저장소를 읽어도 알 수 없는 팀의 공식 선택과, 잘못 판단했을 때 영향이 큰 제약을 기록하는 문서입니다.</p>
+</blockquote>
+<h2 id="claude-code와-codex를-함께-사용한다면">Claude Code와 Codex를 함께 사용한다면</h2>
+<p>Claude Code와 Codex를 같은 저장소에서 사용한다면 <code>AGENTS.md</code>를 공통 원본으로 두는 구성이 단순합니다.</p>
+<p>프로젝트 루트의 <code>CLAUDE.md</code>에는 다음과 같이 작성할 수 있습니다.</p>
+<pre class="article-code" tabindex="0"><code class="language-markdown">@AGENTS.md
+</code></pre>
+<p>Claude Code에만 필요한 규칙이 있다면 아래에 추가합니다.</p>
+<pre class="article-code" tabindex="0"><code class="language-markdown">@AGENTS.md
+
+## Claude Code
+
+- 현재 적용된 지침 파일은 `/context`에서 확인한다.
+- Claude Code 전용 경로별 규칙은 `.claude/rules/`에 둔다.
+</code></pre>
+<p>Claude Code 2.1.277부터는 작업 폴더와 그 위 폴더에 <code>CLAUDE.md</code>와 <code>CLAUDE.local.md</code>가 없으면 <code>AGENTS.md</code>를 바로 읽습니다. <code>AGENTS.md</code>와 <code>CLAUDE.md</code>가 함께 있으면 <code>CLAUDE.md</code>만 읽으므로, 그 안에 위처럼 <code>@AGENTS.md</code> 한 줄을 넣어야 같은 내용을 함께 씁니다. 일부 세션에서는 <code>AGENTS.md</code>를 직접 읽지 못하는데, 이때도 같은 방법을 씁니다. 자세한 조건은 <a href="https://code.claude.com/docs/en/memory#agents-md">Claude Code 공식 문서</a>에 있습니다.</p>
+<h2 id="파일이-길어진다면-위치가-잘못되었는지-확인합니다">파일이 길어진다면 위치가 잘못되었는지 확인합니다</h2>
+<p>프로젝트 파일이 계속 길어진다면 내용을 압축하기보다 적용 범위에 따라 다시 나눠야 합니다.</p>
+<ul>
+<li>특정 경로에만 필요한 규칙은 경로별 Rule로 옮깁니다.</li>
+<li>반복되는 단계별 절차는 Skill로 옮깁니다.</li>
+<li>반드시 차단해야 하는 행동은 Hook·CI·권한 설정으로 강제합니다.</li>
+<li>코드나 기존 문서에서 확인 가능한 정보는 삭제합니다.</li>
+</ul>
+<p>프로젝트 <code>CLAUDE.md</code>와 <code>AGENTS.md</code>는 저장소의 모든 정보를 담는 문서가 아닙니다.</p>
+<p><strong>에이전트가 저장소를 읽는 것만으로는 알 수 없지만, 작업 전에 반드시 알아야 하는 사실만 남겨야 합니다.</strong></p>
+<p>세 글의 전체 구분은 <a href="/writing/how-to-write-effective-claude-md-and-agents-md/">CLAUDE.md를 길게 쓸수록 AI가 더 잘할까요?</a>에서 다시 확인할 수 있습니다.</p>
+<h2 id="참고한-자료">참고한 자료</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/memory">Anthropic, How Claude remembers your project</a></li>
+<li><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">OpenAI, Custom instructions with AGENTS.md</a></li>
+<li><a href="https://learn.chatgpt.com/docs/customization/overview">OpenAI, Customization</a></li>
+</ul>
+      </div>
+      <footer class="article-footer">
+        <p class="article-source">원문: <a href="https://dyld.kr/blog/project-claude-md-agents-md-template">https://dyld.kr/blog/project-claude-md-agents-md-template</a></p>
+        <p><a href="/writing/">← 블로그</a></p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

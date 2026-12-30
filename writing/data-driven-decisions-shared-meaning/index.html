@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>같은 데이터보다 같은 의미가 먼저입니다 — 정재훈</title>
+  <meta name="description" content="부서마다 용어와 지표가 다르면 AI 에이전트의 판단도 흔들립니다. 업무 기준(SSOT)을 작게 시작하는 길을 찾습니다.">
+  <link rel="canonical" href="https://dyld.kr/blog/data-driven-decisions-shared-meaning">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="같은 데이터보다 같은 의미가 먼저입니다">
+  <meta property="og:description" content="부서마다 용어와 지표가 다르면 AI 에이전트의 판단도 흔들립니다. 업무 기준(SSOT)을 작게 시작하는 길을 찾습니다.">
+  <meta property="og:image" content="https://uzysjung.github.io/writing/assets/shared-meaning-og.jpg">
+  <meta property="og:url" content="https://uzysjung.github.io/writing/data-driven-decisions-shared-meaning/">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="writing-article">
+  <header class="top"><a class="me" href="/">정재훈</a><nav aria-label="주요 메뉴"><a href="/writing/">블로그</a><a href="https://github.com/uzysjung">GitHub</a><a href="https://www.linkedin.com/in/jaehoon-jung-25a4a422">LinkedIn</a></nav></header>
+  <main>
+    <article class="article">
+      <header class="article-header">
+        <p class="article-category">업무 기준과 사내 지식</p>
+        <h1 class="article-title">같은 데이터보다 같은 의미가 먼저입니다</h1>
+        <p class="article-lead">부서마다 용어와 지표가 다르면 AI 에이전트의 판단도 흔들립니다. 업무 기준(SSOT)을 작게 시작하는 길을 찾습니다.</p>
+        <p class="article-meta"><span class="article-author">정재훈</span> <time class="article-date" datetime="2026-07-23">2026.07.23</time></p>
+      </header>
+      <div class="article-body">
+<p>데이터가 아무리 많아도 부서마다 기준이 다르면 같은 결정을 내리기 어렵습니다. 사람뿐 아니라 AI 에이전트도 어느 기준을 따라야 할지 알 수 없습니다.</p>
+<h2 id="같은-단어를-다르게-쓰는-문제">같은 단어를 다르게 쓰는 문제</h2>
+<p>&quot;이번 달 신규 고객이 몇 곳인가요?&quot;라는 질문에 부서마다 다르게 답하는 경우를 살펴보겠습니다. 아래 숫자는 이해를 돕기 위해 가정한 것입니다.</p>
+<div class="article-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>부서</th>
+<th>&#39;신규 고객&#39;으로 세는 기준</th>
+<th align="right">이번 달</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>영업</td>
+<td>계약서에 서명했다</td>
+<td align="right">42곳</td>
+</tr>
+<tr>
+<td>재무</td>
+<td>첫 매출이 잡혔다</td>
+<td align="right">31곳</td>
+</tr>
+<tr>
+<td>운영</td>
+<td>서비스를 열었다</td>
+<td align="right">27곳</td>
+</tr>
+</tbody></table></div>
+<p>어느 부서의 답도 틀리지 않았습니다. 문제는 같은 이름을 쓰면서 기준과 책임자를 적어 두지 않는 데 있습니다. 이 상태에서는 보고서가 서로 어긋나고, AI 에이전트도 어느 자료를 먼저 읽었는지에 따라 다른 답을 내놓을 수 있습니다.</p>
+<h2 id="ssot는-데이터를-한곳에-모으는-일이-아닙니다">SSOT는 데이터를 한곳에 모으는 일이 아닙니다</h2>
+<p><strong>SSOT</strong>는 Single Source of Truth의 약자입니다. 우리말로 옮기면 &#39;판단의 기준이 되는 하나의 근거&#39;입니다. 모든 데이터를 데이터베이스 하나에 옮기는 작업으로 오해하기 쉽지만, 핵심은 중요한 용어와 지표를 어떤 뜻으로 쓰고 어떤 기록을 기준으로 삼을지 합의하고 계속 관리하는 것입니다.</p>
+<p>중요한 용어와 지표에는 다음 다섯 가지를 함께 적습니다.</p>
+<ol>
+<li>누구나 이해할 수 있는 정의</li>
+<li>계산에 넣거나 빼는 조건</li>
+<li>기준이 되는 기록과 갱신 주기</li>
+<li>기준을 관리할 담당자</li>
+<li>변경 기록과 영향을 받는 업무</li>
+</ol>
+<h2 id="ai-에이전트도-같은-기준이-필요합니다">AI 에이전트도 같은 기준이 필요합니다</h2>
+<p>기준이 문서로 적혀 있으면 AI 에이전트는 어떤 정보를 믿어야 할지 판단할 수 있습니다. 권한이 부족하거나 판단이 어려울 때 언제 사람에게 물어야 하는지도 분명하게 정할 수 있습니다.</p>
+<p>사내 자료 검색만 연결해서는 부족합니다. 정보 출처, 권한, 답변 근거, 평가와 감사 기록까지 함께 설계해야 실제 업무에 쓸 수 있습니다.</p>
+<h2 id="중요한-결정-하나에서-시작합니다">중요한 결정 하나에서 시작합니다</h2>
+<p>처음부터 전사 데이터를 통합할 필요는 없습니다. 중요한 의사결정 하나를 고르고, 거기에 쓰이는 용어와 지표, 정보 출처와 담당자부터 정리합니다. 범위가 작으면 뜻을 바꿨을 때 무엇이 달라지는지 확인하기 쉽습니다. 결과를 확인한 뒤 다음 업무로 넓힙니다.</p>
+<h2 id="바로-써보는-10분-점검표">바로 써보는 10분 점검표</h2>
+<p>회의나 보고서에서 자주 쓰는 용어 하나를 골라 아래 형식을 채워 보세요.</p>
+<pre class="article-code" tabindex="0"><code>용어:
+정의:
+포함 조건:
+제외 조건:
+기준이 되는 기록:
+담당자:
+갱신 주기:
+최근 변경일:
+</code></pre>
+<p>용어 하나를 맞췄다면 다음은 용어와 용어를 잇는 일입니다. 고객과 계약, 문의가 어떻게 이어지는지 표 한 장에 담는 방법은 <a href="/writing/what-companies-must-build-for-ai/">AI가 AI를 만드는 시대, 회사가 직접 만들어야 하는 것</a>에서 다룹니다.</p>
+      </div>
+      <footer class="article-footer">
+        <p class="article-source">원문: <a href="https://dyld.kr/blog/data-driven-decisions-shared-meaning">https://dyld.kr/blog/data-driven-decisions-shared-meaning</a></p>
+        <p><a href="/writing/">← 블로그</a></p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 에이전트를 운영하려면 모델 밖의 구조가 필요합니다 — 정재훈</title>
+  <meta name="description" content="AI 에이전트 솔루션을 안정적으로 운영하려면 도구와 메모리, 평가, 권한, 사람이 개입하는 구조가 함께 필요합니다.">
+  <link rel="canonical" href="https://dyld.kr/blog/what-is-ai-agent-harness">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI 에이전트를 운영하려면 모델 밖의 구조가 필요합니다">
+  <meta property="og:description" content="AI 에이전트 솔루션을 안정적으로 운영하려면 도구와 메모리, 평가, 권한, 사람이 개입하는 구조가 함께 필요합니다.">
+  <meta property="og:image" content="https://uzysjung.github.io/writing/assets/ai-agent-harness-og.jpg">
+  <meta property="og:url" content="https://uzysjung.github.io/writing/what-is-ai-agent-harness/">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="writing-article">
+  <header class="top"><a class="me" href="/">정재훈</a><nav aria-label="주요 메뉴"><a href="/writing/">블로그</a><a href="https://github.com/uzysjung">GitHub</a><a href="https://www.linkedin.com/in/jaehoon-jung-25a4a422">LinkedIn</a></nav></header>
+  <main>
+    <article class="article">
+      <header class="article-header">
+        <p class="article-category">AI 에이전트 설계와 운영</p>
+        <h1 class="article-title">AI 에이전트를 운영하려면 모델 밖의 구조가 필요합니다</h1>
+        <p class="article-lead">AI 에이전트 솔루션을 안정적으로 운영하려면 도구와 메모리, 평가, 권한, 사람이 개입하는 구조가 함께 필요합니다.</p>
+        <p class="article-meta"><span class="article-author">정재훈</span> <time class="article-date" datetime="2026-07-24">2026.07.24</time></p>
+      </header>
+      <div class="article-body">
+<p>좋은 AI 모델을 선택했다고 해서 바로 운영 가능한 AI 솔루션이 되는 것은 아닙니다. 모델은 답을 만들 수 있지만, 어떤 자료를 읽고 어떤 도구를 쓰며 어디까지 행동할지 스스로 회사의 운영 기준으로 바꾸지는 못합니다.</p>
+<p>모델 밖에서 정보, 도구, 권한, 평가, 기록과 사람의 개입을 연결하는 구조가 필요합니다. 기술팀에서는 이를 AI Agent Harness, 쉽게 말해 ‘운영 제어 구조’라고 부르기도 합니다.</p>
+<h2 id="harness는-거대한-플랫폼이-아닙니다">Harness는 거대한 플랫폼이 아닙니다</h2>
+<p>Harness는 특정 제품 이름이 아닙니다. AI 에이전트가 실제 업무를 안전하고 반복적으로 수행하도록 둘러싼 장치의 묶음입니다.</p>
+<ul>
+<li>필요한 정보만 가져오는 맥락 구성</li>
+<li>허용된 업무 도구와 사용 방법</li>
+<li>현재 작업 상태와 필요한 기억</li>
+<li>결과를 확인하는 평가 기준</li>
+<li>실패 시 재시도·중단·사람 요청 규칙</li>
+<li>사용자와 에이전트의 권한</li>
+<li>실행과 승인 기록</li>
+</ul>
+<p>처음부터 이 모든 것을 크게 구축할 필요는 없습니다. 한 가지 업무에 필요한 최소 구조부터 만들고, 실제 운영 기록을 보며 보완하면 됩니다. 단순한 순서로 해결할 수 있는 업무는 고정된 Workflow로 두고, 상황에 따라 다음 행동을 골라야 할 때만 에이전트의 판단 범위를 넓히는 편이 안전합니다.</p>
+<h2 id="모델은-판단하고-harness는-범위를-만듭니다">모델은 판단하고 Harness는 범위를 만듭니다</h2>
+<p>예를 들어 AI가 고객 문의 답변을 준비한다고 가정해 보겠습니다. 모델은 문장을 작성하지만, Harness는 다음을 맡습니다.</p>
+<ol>
+<li>해당 고객의 계약과 최근 문의만 조회합니다.</li>
+<li>승인된 정책 문서의 최신 버전을 제공합니다.</li>
+<li>고객 정보 수정이나 외부 발송 권한을 분리합니다.</li>
+<li>답변에 필수 항목이 있는지 확인합니다.</li>
+<li>확실하지 않거나 위험한 요청이면 담당자에게 넘깁니다.</li>
+<li>사용한 자료, 검사 결과와 승인자를 기록합니다.</li>
+</ol>
+<p>어떤 정보를 실행 시점에 제공할지는 <a href="/writing/context-engineering-for-ai-agents/">Context Engineering</a>의 영역입니다. 모델 밖의 구조는 이 맥락이 권한에 맞게 들어오고, 결과가 다음 행동으로 안전하게 이어지도록 관리합니다.</p>
+<h2 id="실패를-없애기보다-다룰-수-있게-만듭니다">실패를 없애기보다 다룰 수 있게 만듭니다</h2>
+<p>실제 업무에서는 자료가 빠지거나 도구 호출이 실패하고, 서로 다른 기준이 발견될 수 있습니다. 모든 예외를 프롬프트에 미리 적는 방식은 오래 유지하기 어렵습니다.</p>
+<p>대신 실패를 유형별로 다룹니다.</p>
+<ul>
+<li>일시적인 연결 오류는 정한 횟수 안에서 다시 시도합니다.</li>
+<li>필수 자료가 없으면 실행하지 않고 필요한 항목을 알립니다.</li>
+<li>기준이 충돌하면 임의로 결정하지 않고 담당자에게 넘깁니다.</li>
+<li>비용이나 실행 시간이 한도를 넘으면 중단합니다.</li>
+<li>외부 발송·삭제·결제처럼 영향이 큰 행동은 사람이 승인합니다.</li>
+</ul>
+<p>이렇게 해야 <a href="/writing/how-to-delegate-work-to-ai-safely/">AI에게 안심하고 일을 맡길 수 있는 범위</a>가 분명해집니다. 에이전트의 자율성은 제한을 없애는 것이 아니라, 확인 가능한 범위 안에서 다음 행동을 고를 수 있게 하는 것입니다.</p>
+<h2 id="운영-기록이-개선의-출발점입니다">운영 기록이 개선의 출발점입니다</h2>
+<p>Harness는 단순한 안전장치가 아닙니다. 무엇이 자주 실패하는지 알 수 있는 학습 구조이기도 합니다.</p>
+<p>사용한 자료, 도구 실행, 검사 결과, 중단 이유와 사람의 수정 내용을 기록하면 다음 질문에 답할 수 있습니다.</p>
+<ul>
+<li>어떤 자료가 자주 빠지나요?</li>
+<li>어느 단계에서 사람이 가장 많이 수정하나요?</li>
+<li>어떤 유형의 요청이 권한 문제로 멈추나요?</li>
+<li>모델이나 업무 기준을 바꾼 뒤 품질이 좋아졌나요?</li>
+</ul>
+<p>AI의 내부 추론을 전부 저장할 필요는 없습니다. 결과를 다시 확인하고 업무를 이어받는 데 필요한 사실과 행동을 남기는 것이 중요합니다.</p>
+<h2 id="작은-ai-솔루션부터-시작합니다">작은 AI 솔루션부터 시작합니다</h2>
+<p>첫 Harness는 다음 정도로도 충분합니다.</p>
+<ol>
+<li>반복 업무 하나와 완료 기준을 고릅니다.</li>
+<li>읽기 전용 도구 한두 개만 연결합니다.</li>
+<li>필수 자료와 사용 가능한 출처를 정합니다.</li>
+<li>실제 사례로 결과를 검사합니다.</li>
+<li>실패하면 사람이 이어받을 상태를 남깁니다.</li>
+<li>운영 기록을 보며 권한과 자동화 범위를 조금씩 넓힙니다.</li>
+</ol>
+<p>AI 에이전트 솔루션의 가치는 화려한 데모보다 반복 운영에서 드러납니다. 모델이 바뀌어도 업무 기준, 도구 계약, 평가 자료와 운영 기록이 남아 있어야 조직이 직접 개선할 수 있습니다.</p>
+<h2 id="참고한-자료">참고한 자료</h2>
+<ul>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, Building effective agents</a></li>
+<li><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic, Effective harnesses for long-running agents</a></li>
+<li><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/">OpenAI, A practical guide to building AI agents</a></li>
+</ul>
+      </div>
+      <footer class="article-footer">
+        <p class="article-source">원문: <a href="https://dyld.kr/blog/what-is-ai-agent-harness">https://dyld.kr/blog/what-is-ai-agent-harness</a></p>
+        <p><a href="/writing/">← 블로그</a></p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

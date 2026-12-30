@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI는 코딩을 잘하는데, 왜 쓰고 싶은 서비스는 잘 안 나올까? — 정재훈</title>
+  <meta name="description" content="Opus 5.6과 GPT-6.3 Astra의 공식 문서로, AI에게 맡기기 전에 정할 네 가지를 짚습니다.">
+  <link rel="canonical" href="https://dyld.kr/blog/ai-coding-product-judgment">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI는 코딩을 잘하는데, 왜 쓰고 싶은 서비스는 잘 안 나올까?">
+  <meta property="og:description" content="Opus 5.6과 GPT-6.3 Astra의 공식 문서로, AI에게 맡기기 전에 정할 네 가지를 짚습니다.">
+  <meta property="og:image" content="https://uzysjung.github.io/writing/assets/ai-product-judgment-og.jpg">
+  <meta property="og:url" content="https://uzysjung.github.io/writing/ai-coding-product-judgment/">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="writing-article">
+  <header class="top"><a class="me" href="/">정재훈</a><nav aria-label="주요 메뉴"><a href="/writing/">블로그</a><a href="https://github.com/uzysjung">GitHub</a><a href="https://www.linkedin.com/in/jaehoon-jung-25a4a422">LinkedIn</a></nav></header>
+  <main>
+    <article class="article">
+      <header class="article-header">
+        <p class="article-category">AI 도입과 실행</p>
+        <h1 class="article-title">AI는 코딩을 잘하는데, 왜 쓰고 싶은 서비스는 잘 안 나올까?</h1>
+        <p class="article-lead">Opus 5.6과 GPT-6.3 Astra의 공식 문서로, AI에게 맡기기 전에 정할 네 가지를 짚습니다.</p>
+        <p class="article-meta"><span class="article-author">정재훈</span> <time class="article-date" datetime="2026-12-22">2026.12.22</time></p>
+      </header>
+      <div class="article-body">
+<p>Claude Opus 5.6에게 동네 빵집 웹사이트를 부탁하니, 서로 다른 디자인 다섯 개를 만들고 넘겨 볼 수 있게까지 했습니다. <a href="https://www.anthropic.com/news/claude-opus-5-6">Anthropic의 발표 글</a>에 나오는 가상의 빵집 예시입니다. GPT-6.3 Astra는 새로 생긴 지속 모드(persistent mode)에서 일 하나를 몇 시간, 때로는 하루 넘게 혼자 합니다. <a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI의 발표 글</a>에 나오는 이야기입니다.</p>
+<p>만드는 일은 이만큼 쉬워졌습니다. 그런데도 다시 열고 싶은 서비스는 드뭅니다.</p>
+<p><strong>큰 이유 하나는 맡기는 사람이 정해야 할 것을 정하지 않고 맡기는 데 있습니다.</strong></p>
+<p>두 회사의 발표와 사용 안내를 나란히 읽어 보았습니다. 모델이 잘하게 된 일마다, 맡기는 사람이 정할 것이 하나씩 남아 있었습니다.</p>
+<div class="article-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>모델이 잘하게 된 일</th>
+<th>맡기는 사람이 정할 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>시안을 한 번에 여러 개 만든다</td>
+<td><strong>목표</strong>: 누구의 무엇이 나아져야 하나</td>
+</tr>
+<tr>
+<td>많은 자료를 읽고 서로 잇는다</td>
+<td><strong>맥락</strong>: 왜 하는 일이고 무엇을 보고 판단하나</td>
+</tr>
+<tr>
+<td>막혀도 스스로 다른 길을 찾는다</td>
+<td><strong>책임</strong>: 어디까지 혼자 하고 언제 물어야 하나</td>
+</tr>
+<tr>
+<td>오래 혼자 일하며 결과를 고친다</td>
+<td><strong>완료 기준</strong>: 무엇을 보면 끝났다고 하나</td>
+</tr>
+</tbody></table></div>
+<h2 id="목표-시안-다섯-개-가운데-무엇을-고를까요">목표: 시안 다섯 개 가운데 무엇을 고를까요?</h2>
+<p>출근길에 빵을 미리 주문하는 손님이 많은 빵집과 주말에 케이크를 고르러 오는 손님이 많은 빵집은 첫 화면이 달라야 합니다. 손님을 모르면 시안 다섯 개가 모두 그럴듯해 보입니다.</p>
+<p>Anthropic의 <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6">Opus 5.6 사용 안내</a>에는 &quot;Make visuals look better.&quot;(더 보기 좋게 만들어 줘) 한 줄만 더해도 화면 결과물 대부분이 나아졌다는 시험 결과가 있습니다. &#39;더 보기 좋게&#39;는 AI가 스스로 채울 수 있습니다. &#39;더 쓸모 있게&#39;는 다릅니다. 누구에게 쓸모 있어야 하는지 말해 주어야 채울 수 있습니다.</p>
+<h2 id="맥락-많이-읽어도-적혀-있지-않은-것은-모릅니다">맥락: 많이 읽어도 적혀 있지 않은 것은 모릅니다</h2>
+<p>Opus 5.6은 이전 모델보다 자료를 깊이 읽습니다. 6.3 Astra는 문서와 이미지, 영상, Slack 같은 앱에 흩어진 정보를 더 잘 잇습니다. 그래도 아무도 적어 두지 않은 것은 읽을 수 없습니다.</p>
+<p>할 일 앱에서 통계 화면을 뺐다고 해 봅시다. 이유를 적어 두지 않으면 AI는 다음번에 통계 화면을 다시 제안할 수 있습니다. &#39;처음 쓰는 사람이 성적표를 받는 기분이 들까 봐 뺐다&#39;고 적어 두면, 다음 기능을 고를 때도 그 이유를 기준으로 삼을 수 있습니다.</p>
+<h2 id="책임-한-모델은-멈추고-한-모델은-더-나아갑니다">책임: 한 모델은 멈추고, 한 모델은 더 나아갑니다</h2>
+<p>Anthropic은 Opus 5.6이 필요 이상으로 조심스러워, 사소한 부작용 때문에 일을 멈출 수 있다고 안내합니다. OpenAI는 6.3 Astra가 일부 평가에서 경고를 지나쳐 계속하거나, 사용자가 시킨 범위를 넘어 행동하는 일이 이전 모델보다 많았다고 밝혔습니다. 대부분 심각도가 낮은 행동이었다고 합니다.</p>
+<p>성향은 반대인데 필요한 것은 같습니다. 혼자 해도 되는 일, 먼저 물어야 하는 일, 결과를 책임질 사람의 이름입니다. 이것을 정해 두면 모델이 바뀌어도 일하는 방식이 흔들리지 않습니다.</p>
+<h2 id="완료-기준-하루를-일해도-무엇이-끝인지는-모릅니다">완료 기준: 하루를 일해도 무엇이 끝인지는 모릅니다</h2>
+<p>OpenAI의 <a href="https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra">GPT-6.3 사용 안내</a>는 지켜보는 사람 없이 맡기는 일이라면 결과를 어떻게 확인할지 정해 주라고 합니다. 그 기준이 틀리면 AI는 오래 일할수록 틀린 쪽으로 더 다듬습니다.</p>
+<p>OpenAI가 발표 글에서 든 게임 예시가 좋은 기준이 무엇인지 보여 줍니다. 게임을 맡기면 Astra가 수천 번 플레이를 흉내 내 보며 갑자기 어려워지는 구간을 찾아 고칠 수 있다고 합니다. &#39;갑자기 어려워지는 구간이 없다&#39;는 AI가 확인할 수 있는 기준입니다. &#39;재미있게 만들어 줘&#39;라고만 했다면 어디서 끝내야 할지 알 수 없습니다.</p>
+<p>할 일 앱도 같습니다. &#39;버튼이 모두 작동한다&#39;보다 &#39;어제 적은 할 일 세 가지가 앱을 열면 바로 보인다&#39;가 나은 기준입니다. 이 앱이 해 주어야 할 일을 AI가 직접 확인할 수 있습니다.</p>
+<p>그래도 AI가 확인할 수 없는 것이 하나 남습니다. 다음 날 아침에 그 사람이 정말 앱을 다시 여는가입니다. 이것은 내놓은 뒤에 사람이 봐야 합니다. 그래서 완료 기준은 <strong>AI가 끝내기 전에 확인할 것</strong>과 <strong>사람이 내놓은 뒤에 확인할 것</strong>으로 나누어 적습니다. 쓰고 싶은 서비스인지는 뒤의 기준에서 갈립니다.</p>
+<h2 id="만들어-달라고-하기-전에-네-줄을-적습니다">만들어 달라고 하기 전에 네 줄을 적습니다</h2>
+<p>할 일 앱이라면 이렇게 적을 수 있습니다.</p>
+<blockquote>
+<ul>
+<li><strong>목표:</strong> 퇴근 전에 내일 할 일을 적어 두는 사람이, 아침에 그 일부터 시작하게 한다.</li>
+<li><strong>맥락:</strong> 지금은 메모 앱에 적어 두고 아침에 찾지 못한다. 통계 화면은 성적표처럼 느껴져서 뺐다.</li>
+<li><strong>책임:</strong> 화면과 문구는 알아서 정해. 새 기능을 넣거나 돈이 드는 일은 먼저 물어봐. 결정은 내가 한다.</li>
+<li><strong>완료 기준:</strong> 끝내기 전에 네가 확인할 것은, 어제 적은 할 일 세 가지가 앱을 열면 바로 보이는지다. 내놓은 뒤에 내가 확인할 것은, 처음 쓰는 사람이 설명 없이 적고 다음 날 아침에 앱을 다시 여는지다.</li>
+</ul>
+</blockquote>
+<p>다 만들면 그 사람이 직접 써 봅니다. 완료 기준에 닿지 않았으면 기능을 더하기 전에 네 줄부터 고칩니다.</p>
+<p>모델은 계속 바뀌고 만드는 일은 더 쉬워질 것입니다. 이 네 줄은 모델이 바뀌어도 남습니다. 그래서 저는 업무를 바꿀 때 <a href="https://dyld.kr/philosophy">이 네 가지부터 정합니다</a>. 위임은 의지가 아니라 설계입니다.</p>
+<h2 id="참고한-자료">참고한 자료</h2>
+<ul>
+<li><a href="https://www.anthropic.com/news/claude-opus-5-6">Anthropic, Introducing Claude Opus 5.6 and Claude Sonnet 5.6</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6">Anthropic, Prompting Claude Opus 5.6</a></li>
+<li><a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI, Introducing GPT-6.3 Astra</a></li>
+<li><a href="https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra">OpenAI, Using GPT-6.3</a></li>
+</ul>
+      </div>
+      <footer class="article-footer">
+        <p class="article-source">원문: <a href="https://dyld.kr/blog/ai-coding-product-judgment">https://dyld.kr/blog/ai-coding-product-judgment</a></p>
+        <p><a href="/writing/">← 블로그</a></p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

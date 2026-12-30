@@ -1,6 +1,17 @@
-# uzysjung
+# 정재훈 (Jaehoon Jung)
 
-> Open-source developer tooling by uzysjung. Flagship project: uzys-agent-harness — an installer and curator that sets up vetted AI-coding skills, plugins, rules, and hooks across four CLIs (Claude Code first-class, plus Codex, OpenCode, and Antigravity), so a developer and their AI share one harness vocabulary and ship correct work in fewer round-trips. This file is the agent-readable index for this domain; project-level detail lives in the linked project llms.txt.
+> Personal site of Jaehoon Jung (uzysjung). He works on how to build a company where people decide for themselves and still move in one direction (Aligned Autonomy), writes the answer down as working principles, and turns each principle into a tool. The site is in Korean.
+
+## Tools
+
+- [GoalTrack](https://goaltrack.work): Work tool that links strategic goals down to individual issues and checks, by metrics, whether work given to people or AI agents moves toward the goal.
+- [ZerotoSales](https://z2s.app): B2B sales management service where the company defines sales stages and the conditions to move to the next stage.
+- [Veriloop](https://veriloop.app): App for teams that use Jira. Shows issues that need attention with the reason, and measures every week whether they decreased.
+- [uzys-agent-harness](https://github.com/uzysjung/uzys-agent-harness): Open-source installer that sets up working principles and verification steps for AI coding agents.
+
+## Writing
+
+- [Writing index](https://uzysjung.github.io/writing/): 18 articles in Korean on running an organization and delegating work to AI. Each article names its original on dyld.kr.
 
 ## uzys-agent-harness
 
